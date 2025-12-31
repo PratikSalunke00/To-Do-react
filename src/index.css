@@ -1,6 +1,10 @@
-body{
-  padding: 0;
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+/* your custom styles go AFTER tailwind */
+body {
   margin: 0;
-  background-color:#ecd5bc;
   padding: 20px 10%;
+  background-color: #ecd5bc;
 }

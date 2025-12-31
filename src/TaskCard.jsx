@@ -1,23 +1,13 @@
-import "./TaskCard.css";
 import { Trash } from "lucide-react";
 
-function TaskCard({ task , deleteTask }) {
-  // const deleteCurrentTask = () => {
-  //     // const newTasks = tasks.filter((t) =>t !==task);
-  //     // setTask(newTasks);
-  //     const copyOfTasks = [...tasks];
-  //     const indexOfTask = copyOfTasks.indexOf(task);
-  //     copyOfTasks.splice(indexOfTask, 1);
-  //     setTask(copyOfTasks);
-  //     localStorage.setItem("tasks", JSON.stringify(copyOfTasks) );
-  // };
+function TaskCard({ task, deleteTask }) {
   return (
-    <div className="task-card">
-      {task}
-      {/* <Trash  className="icon-delete-task" onClick={deleteCurrentTask}/> */}
-      <Trash className="icon-delete-task" onClick={() => {
-        deleteTask(task);
-      }} />
+    <div className="bg-white my-4 mx-auto px-5 py-3 flex justify-between items-center border-l-4 border-green-600 rounded shadow-sm">
+      <span className="text-lg">{task}</span>
+      <Trash
+        className="cursor-pointer text-[#164535] hover:text-red-600 transition"
+        onClick={() => deleteTask(task)}
+      />
     </div>
   );
 }

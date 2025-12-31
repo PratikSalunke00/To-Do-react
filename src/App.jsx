@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import "./App.css";
 import TaskCard from "./TaskCard";
+import "./App.css";
 
 function App() {
-  
   const [tasks, setTask] = useState([]);
-
   const [newTask, setNewTask] = useState("");
+
   useEffect(() => {
     const savedTasks = JSON.parse(localStorage.getItem("tasks"));
     if (savedTasks) {
@@ -19,6 +18,7 @@ function App() {
   };
 
   const addTask = () => {
+    if (!newTask.trim()) return;
     const newTasks = [newTask, ...tasks];
     setTask(newTasks);
     setNewTask("");
@@ -32,33 +32,43 @@ function App() {
   };
 
   return (
-    <div>
-      <h1 className="heading">ToDo app</h1>
-      <p className="sub-heading">
+    <div className="px-6 pb-24">
+      <h1 className="text-3xl font-bold text-[#89986D] mb-2">
+        ToDo App
+      </h1>
+
+      <p className="text-[#393f30] text-lg">
         Manage your tasks efficiently with this simple Todo App.
-        <span className="badge-highlight"> No fluff</span>, just pure
-        productivity!
+        <span className="ml-2 bg-[#F6F0D7] px-3 py-1 font-bold rounded">
+          No fluff
+        </span>
+        , just pure productivity!
       </p>
 
-      <div className="task-list">
-        {tasks.map((task, idx) => {
-          return (
-            <TaskCard key={idx} task={task} deleteTask= {deleteTask}
-             />
-          );
-        })}
+      {/* Task List */}
+      <div className="mt-4 h-[60vh] overflow-y-auto">
+        {tasks.map((task, idx) => (
+          <TaskCard
+            key={idx}
+            task={task}
+            deleteTask={deleteTask}
+          />
+        ))}
       </div>
 
-      <div className="todo-add-container">
+      {/* Add Task Bar */}
+      <div className="fixed bottom-0 left-0 w-full bg-white flex items-center justify-center gap-4 p-4 ">
         <input
           type="text"
-          className="task-input"
+          className="w-3/5 border-2 border-[#755252] rounded px-3 py-2 text-lg focus:outline-none md:text-base"
           value={newTask}
-          onChange={(e) => {
-            setNewTask(e.target.value);
-          }}
+          onChange={(e) => setNewTask(e.target.value)}
+          placeholder="Enter a task..."
         />
-        <button className="btn-task-add" onClick={addTask}>
+        <button
+          onClick={addTask}
+          className="bg-[#89986D] text-white px-5 py-2 rounded hover:bg-[#383f2b] transition"
+        >
           Add Task
         </button>
       </div>
